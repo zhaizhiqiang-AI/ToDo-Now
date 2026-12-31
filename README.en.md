@@ -1,32 +1,44 @@
-[![ToDo Now · Four tools tucked into your Mac’s notch. Sample Codex data.](docs/media/hero-en.png)](docs/media/usage.png)
+![ToDo Now · A notch panel for Mac. The MacBook notch shows a sample Codex quota.](docs/media/silver/00-cover.png)
 
 <p align="center">
-  <a href="README.md">简体中文</a>　 /　 <strong>English</strong>　　 ·　　 <a href="PRIVACY.md">Privacy</a>　　 ·　　 <a href="CONTRIBUTING.md">Contributing</a>　　 ·　　 <a href="LICENSE">MIT</a>
+  <a href="README.md">简体中文</a>　 /　 <strong>English</strong>　　 ·　　 <a href="#build-from-source">Build from source</a>　　 ·　　 <a href="docs/media/silver/07-overview.png">Gallery</a>　　 ·　　 <a href="PRIVACY.md">Privacy</a>　　 ·　　 <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 # ToDo Now
 
-Check your remaining Codex quota without leaving the editor. Hover over the top of your Mac’s screen to see when each limit resets. Move away and the panel folds back into the notch.
+Glance at your Mac’s notch to check how much Codex quota you have left. Hover to find a command, change tracks or start a focus session. Move the pointer away and the panel folds back into the notch.
 
-**0.1.0 is a source preview for Apple Silicon Macs.** The app interface is in Simplified Chinese. You can explore it without an account. Network queries, clipboard capture and external player controls each require a separate opt-in.
+**v0.1.0 source preview**　·　macOS 13+　·　Apple Silicon　·　[MIT](LICENSE)
 
-## Read the smaller number
+The app and artwork are in Simplified Chinese. You can explore the app without an account. Online queries, clipboard capture and external player controls each require a separate opt-in.
 
-The [compact view](docs/media/compact.png) shows the lowest **remaining** percentage among active Codex windows. In the example above, the five-hour window has 64% left and the weekly window has 82% left. The notch shows **64%**. Chat context usage is a separate metric.
+## Glance at your quota, hover for reset times
 
-Use your existing official Codex login for a one-time check or refresh every five minutes during this run. No OpenAI API key is required. Local snapshots, forwarded events and demo values carry source labels.
+[![The compact view shows the Codex icon and 64% remaining. Click for the expanded view.](docs/media/silver/01-compact.png)](docs/media/silver/02-expanded.png)
 
-## Three more tools, one hover away
+In this example, the five-hour window has 64% left and the weekly window has 82% left. The notch shows the lower remaining percentage, **64%**. Hover to see when each window resets. [View the expanded panel](docs/media/silver/02-expanded.png)
 
-![Clipboard history, local audio controls, and a Pomodoro timer](docs/media/tools.png)
+[![The five-hour and weekly Codex limits each have a remaining percentage and reset countdown.](docs/media/silver/03-usage.png)](docs/media/usage.png)
 
-| Tool | Try this |
-| --- | --- |
-| [Clipboard](docs/media/clipboard.png) | Save a command, favorite it, or filter by text, links and PNG images. Press Space to preview an item. Optionally assign ⌘⇧V or ⌘⌥⇧V to open search. |
-| [Music](docs/media/sound.png) | Choose local files, skip tracks and seek within a track. The queue lasts until you quit. |
-| [Focus](docs/media/focus.png) | Start a 25-minute Pomodoro or set a custom duration. Fold the panel and get a reminder when your break is due. |
+In a locally built app, use your existing official Codex login to check once or refresh every five minutes for this session. No OpenAI API key is required. Select **查看模拟** to explore sample data. Chat context usage is tracked separately. Local snapshots, forwarded events and demo values carry source labels.
 
-Screenshots show isolated app windows with synthetic values, sample text and a silent audio fixture.
+## Find that command again
+
+[![Search saved commands, filter by type or star an item in the clipboard.](docs/media/silver/04-clipboard.png)](docs/media/clipboard.png)
+
+Save text manually or enable automatic capture. Filter by text, link or PNG, press Space to preview an item and star your favorites. You can also assign ⌘⇧V or ⌘⌥⇧V to open search.
+
+## Pick a track and start a focus session
+
+[![The local player has previous, pause, next and seek controls.](docs/media/silver/05-sound.png)](docs/media/sound.png)
+
+Choose local audio files, then pause, skip tracks or seek from the notch. The queue clears when you quit.
+
+[![A 25-minute Pomodoro is ready to start, with presets and a custom duration.](docs/media/silver/06-focus.png)](docs/media/focus.png)
+
+Start with 25 minutes or set your own duration. The compact view shows your progress and the notch reminds you when it’s time for a break.
+
+*Click a feature image to see the app interface. The devices and props are AI-generated illustrations. The panels are screenshots from an isolated run with sample quotas, text, track names and silent audio. ToDo Now is currently available only for Mac.*
 
 ## Build from source
 

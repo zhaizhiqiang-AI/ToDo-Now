@@ -1,32 +1,44 @@
-[![ToDo Now · 把常用工具收进 Mac 刘海。图中为合成的 Codex 额度。](docs/media/hero.png)](docs/media/usage.png)
+![ToDo Now · Mac 刘海效率面板。示例余量显示在 MacBook 的刘海上。](docs/media/silver/00-cover.png)
 
 <p align="center">
-  <strong>简体中文</strong>　 /　 <a href="README.en.md">English</a>　　 ·　　 <a href="docs/独立运行准备.md">构建指南</a>　　 ·　　 <a href="PRIVACY.md">隐私说明</a>　　 ·　　 <a href="CHANGELOG.md">版本记录</a>
+  <strong>简体中文</strong>　 /　 <a href="README.en.md">English</a>　　 ·　　 <a href="#从源码开始">从源码运行</a>　　 ·　　 <a href="docs/media/silver/07-overview.png">功能总览</a>　　 ·　　 <a href="PRIVACY.md">隐私说明</a>　　 ·　　 <a href="CHANGELOG.md">版本记录</a>
 </p>
 
 # ToDo Now
 
-写代码时，抬眼就能看到 Codex 还剩多少额度。把指针移到刘海上，查看每个周期的重置时间。移开指针，面板随即收起，编辑器还在原处。
+写代码时，抬眼就能看到 Codex 还剩多少额度。把指针移到 Mac 刘海，还能找回刚才的命令、换首歌，或开始一轮专注。移开指针，面板就收起来。
 
-**0.1.0 是面向 Apple Silicon Mac 的开源预览版。** 界面为简体中文。首次启动无需账号，联网查询、剪贴板自动采集和外部播放控制都由你单独开启。
+**v0.1.0 源码预览**　·　macOS 13+　·　Apple Silicon　·　[MIT](LICENSE)
 
-## 一眼看余量，展开看时间
+界面为简体中文，首次体验无需账号。联网查询、剪贴板自动采集和外部播放器控制都需单独开启。
 
-[收起时](docs/media/compact.png)，在线读数只保留一个图标和百分比。上图里，5 小时额度剩余 64%，7 天额度剩余 82%，所以刘海显示 **64%**。它取有效周期里较低的剩余比例。会话上下文用量单独计算。
+## 收起看余量，展开看时间
 
-有官方 Codex 登录时，可以手动查一次，也可以在本次运行中每 5 分钟刷新。无需填写 OpenAI API 密钥。想先看效果，点「查看模拟」即可。本地快照、事件上报和模拟读数都标明来源。
+[![刘海收起时只显示 Codex 图标和 64% 的示例余量。点击查看展开效果。](docs/media/silver/01-compact.png)](docs/media/silver/02-expanded.png)
 
-## 另外三个随手可用的工具
+5 小时额度剩 64%，7 天额度剩 82%。刘海显示两个有效周期中较低的 **64%**。把指针移上去，就能看到各自的重置倒计时。[查看展开大图](docs/media/silver/02-expanded.png)
 
-![剪贴板收藏、手动选择的本地音频、25 分钟番茄钟](docs/media/tools.png)
+[![Codex 额度面板，5 小时和 7 天两个周期分别显示余量和重置时间。](docs/media/silver/03-usage.png)](docs/media/usage.png)
 
-| 工具 | 可以先试试 |
-| --- | --- |
-| [剪贴板](docs/media/clipboard.png) | 暂存一条命令，点星标收藏。按类型筛选文字、链接和 PNG，按空格预览。需要时可启用 ⌘⇧V 或 ⌘⌥⇧V 唤起搜索。 |
-| [音乐](docs/media/sound.png) | 选择本地音频，在面板里切歌、播放或拖动进度。播放队列随退出清空。 |
-| [专注](docs/media/focus.png) | 选 25 分钟或自定时长，收起后看进度。时间到了，刘海会提醒你休息。 |
+在本地构建的应用里，可以通过已登录的官方 Codex 查询一次，也可以选择每 5 分钟刷新，仅本次运行有效。无需填写 OpenAI API 密钥。想先看效果，点「查看模拟」即可。会话上下文用量单独计算，本地快照、事件上报和模拟读数都标明来源。
 
-所有图片都来自应用的隔离窗口。额度、文字与音频文件名为示例，播放器使用合成静音片段。
+## 找回刚才那条命令
+
+[![剪贴板里可以搜索已保存的命令、按类型筛选和收藏。](docs/media/silver/04-clipboard.png)](docs/media/clipboard.png)
+
+手动存一段文字，或主动开启自动采集。按类型筛选文字、链接和 PNG，按空格预览。常用的内容可以点亮星标。也可以设置 ⌘⇧V 或 ⌘⌥⇧V 直接唤起搜索。
+
+## 换首歌，开始一轮专注
+
+[![本地音乐面板提供上一首、播放或暂停、下一首和进度条。](docs/media/silver/05-sound.png)](docs/media/sound.png)
+
+选好本地音频，直接在刘海里暂停、切歌或拖动进度。播放队列随应用退出清空。
+
+[![番茄钟选中 25 分钟，可切换预设或自定时长。](docs/media/silver/06-focus.png)](docs/media/focus.png)
+
+给手上的事留 25 分钟，或自定时长。开始后收起面板，仍然能看进度。时间到了，刘海会提醒你休息。
+
+*点击功能图可查看对应界面。设备与静物为 AI 生成的概念图，应用面板取自隔离环境。额度、文字和曲名均为示例，音频为合成静音片段。ToDo Now 目前仅适用于 Mac。*
 
 ## 从源码开始
 
