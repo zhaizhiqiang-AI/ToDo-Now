@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>ToDo Now · AIHubMix</title>
+  <style>
+    * { box-sizing:border-box; }
+    body { background:#141618; color:#f4f6f5; font:13px/1.6 -apple-system,sans-serif; margin:23px 26px; color-scheme:dark; }
+    h1 { font-size:20px; margin:0 0 5px; }
+    p { color:#b7bdbb; margin:0 0 15px; }
+    label { display:block; font-weight:550; }
+    #manage { width:100%; margin:6px 0 12px; padding:10px; background:#222628; color:white; border:1px solid #53595b; border-radius:8px; }
+    :focus-visible { outline:2px solid #80e5c2; outline-offset:2px; }
+    #invalid { color:#ffba8b; float:right; font-size:12px; }
+    #repeat { accent-color:#80e5c2; vertical-align:-2px; margin:0 6px 0 0; }
+    small { display:block; color:#afb7b5; font-size:12px; margin:7px 0 18px; }
+    footer { display:flex; justify-content:flex-end; gap:10px; }
+    button { font:inherit; font-weight:550; color:white; padding:7px 16px; background:#2c3032; border:0; border-radius:8px; }
+    #confirm { color:#09231a; background:#80e5c2; }
+    button:disabled { opacity:.48; }
+  </style>
+</head>
+<body>
+  <h1>查询 AIHubMix 账户余额</h1>
+  <p>确认后向 aihubmix.com 发送管理密钥。返回资料中只取全账户美元余额。管理密钥可能还有其他权限。</p>
+  <label for="manage"><span id="invalid" hidden>请检查空格、字符或长度</span>管理密钥 · 仅本次使用</label>
+  <input id="manage" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="专用 Manage Key，请勿填入模型 API Key">
+  <label><input id="repeat" type="checkbox">每 5 分钟查询一次，最多 1 小时</label>
+  <small>密钥和余额仅在内存使用。锁屏、休眠或查询失败即停止。请勿把密钥复制到剪贴板，建议使用密码管理器直接填入。</small>
+  <footer><button id="cancel">取消</button><button id="confirm" disabled>查询一次</button></footer>
+</body>
+</html>

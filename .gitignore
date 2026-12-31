@@ -1,0 +1,26 @@
+# Application and test profiles
+.runtime/
+.todo-now/
+dist/
+node_modules/
+coverage/
+*.log
+*.dmp
+*.crash
+*.ips
+
+# Generated locally from native/music-transport.m
+/native/prebuilt/
+/native/music-helper.json
+
+# Machine-specific data and secrets
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.mobileprovision
+.npmrc
+.vscode/
+.idea/

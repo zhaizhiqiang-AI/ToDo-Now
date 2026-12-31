@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ToDo Now</title>
+    <link rel="stylesheet" href="./island.css" />
+    <link rel="stylesheet" href="./preview.css" />
+  </head>
+  <body>
+    <!-- 两个工具图标只定义一次，耳朵与明细卡片用 <use> 引用。 -->
+    <svg class="island-sprite" aria-hidden="true" focusable="false">
+      <symbol id="glyph-balance" viewBox="0 0 16 16">
+        <path d="M13 5V3.5a1 1 0 0 0-1-1H3a1.5 1.5 0 0 0 0 3h10.5v8H3a1.5 1.5 0 0 1-1.5-1.5V4M14 8h-4v3h4" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="glyph-codex" viewBox="0 0 16 16">
+        <path
+          d="M3 4.2 6.8 8 3 11.8M8.6 12h4.6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-quota" viewBox="0 0 24 24"><path d="M3 18v-5m6 5V5m6 13V9m6 9V3"/></symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 12h8m-8 4h6"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M8 17V6l12-3v12M8 9l12-3M8 17a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0Zm12-2a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0Z"/></symbol>
+      <symbol id="i-focus" viewBox="0 0 24 24"><path d="M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM10 2h4m-2 4V2m0 12 3-4m3-2 2-2"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+      <symbol id="i-quit" viewBox="0 0 24 24"><path d="M12 3v9M7 6a9 9 0 1 0 10 0"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.4 1-4.6 4.4 1 6.3-5.6-3-5.6 3 1-6.3-4.6-4.4 6.4-1Z"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+      <symbol id="i-previous" viewBox="0 0 24 24"><path d="M18 5v14L7 12ZM5 5v14"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5v14l11-7ZM19 5v14"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a8.5 8.5 0 1 1 .5 7"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0ZM12 11v5m0-9v.3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    </svg>
+
+    <main id="island" class="island" data-mode="hidden">
+      <div class="island-shell" aria-hidden="true"></div>
+      <button type="button" id="strip" aria-label="展开 ToDo Now"></button>
+      <button id="ear-codex" class="island-ear island-ear-left" type="button">
+        <span class="ear-glyph"><svg aria-hidden="true"><use href="#glyph-codex"/></svg></span>
+        <span class="ear-value">—</span><small>本地</small><span class="progress-edge" aria-hidden="true"></span>
+      </button>
+      <button id="ear-balance" class="island-ear island-ear-right" type="button" data-money="true" hidden>
+        <span class="ear-glyph"><svg aria-hidden="true"><use href="#glyph-balance"/></svg></span>
+        <span class="ear-value"></span><span class="progress-edge" aria-hidden="true"></span>
+      </button>
+      <span id="capture-dot" aria-hidden="true"></span>
+      <section id="island-peek" class="island-peek" aria-label="ToDo Now">
+        <header>
+          <nav aria-label="工具">
+            <button data-tab="quota" aria-controls="quota" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-quota"/></svg>AI 额度<i></i></button>
+            <button data-tab="clip" aria-controls="clip" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-clip"/></svg>剪贴板<i></i></button>
+            <button data-tab="music" aria-controls="music" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>音乐<i></i></button>
+            <button data-tab="focus" aria-controls="focus" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg>专注<i></i></button>
+          </nav>
+          <button id="fold" class="round" aria-label="收起" title="收起 · Esc"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+          <button id="quit" class="round" aria-label="退出 ToDo Now" title="退出 ToDo Now"><svg class="icon" aria-hidden="true"><use href="#i-quit"/></svg></button>
+        </header>
+        <section class="page" id="quota" aria-label="AI 额度">
+          <div id="meters"></div>
+          <div id="alert-settings" class="inset-panel" hidden>
+            <div class="pane-head"><h2>显示与提醒</h2><button id="display-account" class="add" aria-controls="balance-guide">服务商余额 ›</button></div>
+            <div class="preference"><strong>账户余额</strong><div class="segments" role="group" aria-label="服务商账户余额显示位置">
+              <button data-display="balance" data-choice="island">刘海和卡片</button>
+              <button data-display="balance" data-choice="card">仅卡片</button>
+              <button data-display="balance" data-choice="off">关闭</button>
+            </div></div>
+            <div class="preference"><strong>Codex</strong><div class="segments" role="group" aria-label="Codex 显示">
+              <button data-display="codex" data-choice="true">显示</button>
+              <button data-display="codex" data-choice="false">隐藏</button>
+            </div></div>
+            <p id="display-note" role="status">显示选择保存在本机。隐藏或关闭会停用对应来源。</p>
+            <div class="preference"><strong>Codex 提醒</strong><div class="segments" data-service="codex" role="group" aria-label="Codex 额度提醒"></div></div>
+            <p>提醒仅本次有效。双档在剩余 20% 和 5% 时各提醒一次。</p>
+          </div>
+          <div id="source-guide" class="inset-panel" hidden>
+            <div class="pane-head"><h2>用量来源</h2><button id="balance-config" class="add" aria-controls="balance-guide">服务商余额 ›</button><button id="feed-config" class="add" aria-controls="feed-guide">自动接收 ›</button></div>
+            <div id="source-list"></div>
+            <p>每 3 秒检查快照，采样满 15 分钟失效。自动接收需要另配本机上游。</p>
+          </div>
+          <div id="balance-guide" class="inset-panel" hidden>
+            <div class="pane-head">
+              <div class="segments" role="group" aria-label="选择余额来源">
+                <button data-provider="aihubmix" aria-pressed="true">AIHubMix</button>
+                <button data-provider="provider" aria-pressed="false">其他服务商</button>
+              </div>
+              <button id="balance-toggle" class="add" aria-pressed="false">读取快照</button>
+            </div>
+            <div class="balance-value" role="status">
+              <strong id="balance-usd">—</strong>
+              <div><div id="balance-state">未开启</div><small id="balance-time">尚无采样</small></div>
+            </div>
+            <div class="preference"><strong>低余额提醒</strong>
+              <div class="segments" role="group" aria-label="美元余额提醒">
+                <button data-balance="both" aria-pressed="true">$5 / $1</button>
+                <button data-balance="1" aria-pressed="false">仅 $1</button>
+                <button data-balance="-1" aria-pressed="false">静音</button>
+              </div>
+            </div>
+            <div class="balance-options">
+              <p id="balance-help">读取本地快照，或单独确认联网。打开查询窗口会停用本应用的剪贴板采集。</p>
+              <button id="balance-online" class="add" aria-haspopup="dialog">在线查询…</button>
+            </div>
+          </div>
+          <div id="codex-guide" class="inset-panel" hidden>
+            <div class="pane-head"><h2>Codex 额度</h2><span id="codex-state" role="status">未连接</span></div>
+            <div id="codex-numbers">
+              <div><small id="codex-at-label">最近查询</small><strong id="codex-at">—</strong></div>
+              <div><small id="codex-next-label">下次刷新</small><strong id="codex-next">—</strong></div>
+            </div>
+            <p id="codex-info">用本机 Codex 的 ChatGPT 登录联网查询额度。仅取使用比例、周期和重置时间，不读取对话或发送模型请求。</p>
+            <p id="codex-note">仅本次运行。锁屏、休眠、模拟或隐藏 Codex 后停止。</p>
+            <div class="codex-actions">
+              <button class="add" id="codex-once" data-codex-query="once">查询一次</button>
+              <button class="add" id="codex-live" data-codex-query="live">每 5 分钟刷新</button>
+              <button class="add" id="codex-stop" data-codex-query="stop" hidden>停止并清除</button>
+            </div>
+          </div>
+          <div id="feed-guide" class="inset-panel" hidden>
+            <div class="pane-head"><h2>自动接收</h2><button id="feed-help" class="add" aria-controls="feed-setup">高级 ›</button></div>
+            <div class="feed-row"><div><strong>Codex</strong><small>独立事件转发</small></div>
+              <span id="feed-codex" role="status">已关闭</span>
+              <button class="add" data-feed="codex" aria-pressed="false">开启接收</button></div>
+            <p id="feed-note">手动开启仅本次有效。在线查询请点额度页的 Codex。</p>
+          </div>
+          <div id="feed-setup" class="inset-panel" hidden>
+            <div class="pane-head"><h2>Codex · 独立事件转发</h2></div>
+            <p id="setup-info"></p>
+            <input id="setup-command" readonly spellcheck="false" autocomplete="off" aria-label="本机上报命令，点按全选" />
+            <p id="setup-status" role="status"></p>
+            <p>仅展示命令，不运行或更改配置。返回开启接收后，以上报状态为准。</p>
+          </div>
+          <footer>
+            <button id="source" class="add">查看模拟</button>
+            <button id="alert-config" class="add" aria-controls="alert-settings" aria-expanded="false">显示设置</button>
+            <button id="source-state" aria-controls="source-guide" title="查看本地输入及有效期">等待本地快照</button>
+            <button id="source-back" class="add" hidden>返回额度</button>
+            <button id="feed-back" class="add" hidden>‹ 用量来源</button>
+            <button id="setup-back" class="add" hidden>‹ 自动接收</button>
+            <button id="balance-back" class="add" hidden>‹ 用量来源</button>
+            <button id="balance-refresh" class="add" hidden disabled>刷新快照</button>
+            <span id="source-last" role="status" hidden></span>
+            <button id="source-refresh" class="add" hidden>立即刷新</button>
+            <div id="scenarios" hidden class="segments" aria-label="模拟额度变化"></div>
+          </footer>
+        </section>
+        <section class="page" id="clip" aria-label="剪贴板" hidden>
+          <div class="clip-actions">
+            <div class="segments" id="filters">
+              <button aria-pressed="true" id="all">全部</button>
+              <button aria-pressed="false" id="starred">收藏</button>
+            </div>
+            <button id="clip-filter" class="add" title="切换类型筛选" aria-label="切换类型筛选">类型</button>
+            <input id="entry" autocomplete="off" spellcheck="false" placeholder="搜索或输入文本" aria-label="搜索或输入文本，回车保存" />
+            <button class="add" id="save">保存</button>
+            <button class="add" id="add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>示例</button>
+          </div>
+          <div id="rows"></div>
+          <div id="capture-guide" class="inset-panel" hidden>
+            <h2>本次运行自动采集</h2>
+            <p>开启后定期读取系统剪贴板。首次只在内存中比对当前内容，之后记录新文字、链接和 PNG。收起刘海或切页后继续。</p>
+            <p>内容只留在内存，退出清空。锁屏、休眠或读取失败会停止。系统可能提示剪贴板访问。</p>
+            <p class="privacy-hint">无法识别所有密码。复制敏感内容前请先停止采集。</p>
+            <div><button class="add" id="capture-confirm">确认开启</button></div>
+          </div>
+          <div id="shortcut-guide" class="inset-panel" hidden>
+            <h2>跨应用唤起剪贴板</h2>
+            <p>仅本次运行有效。按下后打开历史并聚焦搜索，不粘贴，也不会开启采集。</p>
+            <p>↑↓ 选择，空格预览，Esc 返回，回车复制。其他应用也可能使用同一组合。</p>
+            <div class="shortcut-choices">
+              <button class="add" data-combo="shift" aria-pressed="false">启用 ⌘⇧V</button>
+              <button class="add" data-combo="option" aria-pressed="false">启用 ⌘⌥⇧V</button>
+              <button class="add" data-combo="off" disabled>停用</button>
+            </div>
+            <p id="shortcut-result" role="status">默认关闭 · 窗口内仍可用 ⌘⇧V</p>
+          </div>
+          <div id="clip-preview" class="inset-panel" hidden>
+            <div class="clip-preview-tools">
+              <button id="back-to-clips" class="add" title="返回列表 · Esc">‹ 返回列表</button>
+              <span id="preview-kind"></span>
+              <button id="copy-preview" class="add" title="覆盖系统剪贴板并收起 · ⌘↵">复制</button>
+            </div>
+            <div id="clip-content" tabindex="0" aria-label="条目预览"></div>
+          </div>
+          <footer>
+            <button class="add" id="capture-toggle" aria-controls="capture-guide" aria-expanded="false" aria-pressed="false">自动采集</button>
+            <button class="add" id="shortcut-toggle" aria-controls="shortcut-guide" aria-expanded="false">快捷键</button>
+            <span id="buffer" role="status">⌘V 添加文本或 PNG · 仅本次</span>
+            <button id="undo-clip" class="add" hidden>撤销移除</button>
+            <button id="clear-clips" class="add" hidden>清除普通项</button></footer>
+        </section>
+        <section class="page" id="music" aria-label="音乐控制" hidden>
+          <div id="remote-panel" class="inset-panel" hidden>
+            <div class="pane-head"><h2 id="remote-title">外部播放控制</h2><span id="remote-tag">默认关闭</span></div>
+            <p id="remote-description">仅控制已运行且已有自动化权限的播放器。不会打开应用、索取权限或读取曲目。播放器可能自行联网。</p>
+            <div id="remote-options">
+              <button class="add" data-remote="apple">启用 Apple Music</button>
+              <button class="add" data-remote="spotify">启用 Spotify</button>
+            </div>
+            <div id="remote-actions" data-busy="true" hidden>
+              <button data-command="previous" aria-label="外部上一首" title="上一首 · ⌘⇧J"><svg class="icon" aria-hidden="true"><use href="#i-previous"/></svg><span>上一首</span></button>
+              <button data-command="toggle" title="播放或暂停 · ⌘⇧K">播放 / 暂停</button>
+              <button data-command="next" aria-label="外部下一首" title="下一首 · ⌘⇧L"><span>下一首</span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+            </div>
+            <p id="remote-result" role="status">启用时只校验随附的播放助手，不查询播放器或发送指令。</p>
+          </div>
+          <div id="launchers" class="inset-panel" hidden>
+            <h2>唤起播放器</h2>
+            <p>仅打开或切换到所选应用，不读取播放记录，不发送播放指令。</p>
+            <div id="app-choices">
+              <button data-player="apple">Apple Music</button><button data-player="spotify">Spotify</button>
+              <button data-player="qq">QQ 音乐</button><button data-player="netease">网易云音乐</button>
+              <button data-player="soda">汽水音乐</button><button data-player="kugou">酷狗音乐</button>
+              <button data-player="kuwo">酷我音乐</button><button id="set-common" aria-pressed="false">设为常用</button>
+            </div>
+            <p id="launch-result" role="status">播放器可能自行联网。仅支持系统或应用程序目录的常见安装位置。</p>
+          </div>
+          <div id="player">
+            <div id="cover" aria-hidden="true">
+              <div class="sun"></div><div class="orbit"></div><div class="orbit inner"></div>
+              <div class="ridge"></div><div class="ridge near"></div>
+            </div>
+            <div class="track">
+              <div class="kicker"><span id="track-index"></span><span id="wave"><i></i><i></i><i></i><i></i><i></i></span>
+                <button class="add" id="remote-open" aria-controls="remote-panel">外部控制 ›</button></div>
+              <h2 id="track-title"></h2>
+              <p id="artist"></p>
+              <div class="controls">
+                <button id="prev" aria-label="上一首" title="本地上一首 · ⌘⇧J"><svg class="icon" aria-hidden="true"><use href="#i-previous"/></svg></button>
+                <button id="play" class="main-control" aria-label="播放" title="本地播放或暂停 · ⌘⇧K"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+                <button id="next" aria-label="下一首" title="本地下一首 · ⌘⇧L"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+              </div>
+            </div>
+            <div class="timeline"><span id="elapsed">0:00</span>
+              <input type="range" min="0" max="1000" value="0" id="seek" aria-label="播放进度" />
+              <span id="length"></span></div>
+          </div>
+          <footer>
+            <span class="hint" id="music-state" role="status">仅本地 · 未连接系统播放器</span>
+            <button class="add" id="remote-back" hidden>‹ 返回音乐</button>
+            <button class="add" id="remote-stop" hidden>停用控制</button>
+            <input type="file" id="audio-files" accept="audio/*" multiple hidden />
+            <button class="add" id="choose-audio">选取音频</button>
+            <button class="add" id="clear-audio" hidden>清空</button>
+            <button class="add" id="quick-player" title="打开常用播放器，播放器可能自行联网" hidden></button>
+            <button class="add" id="launcher" aria-controls="launchers" aria-expanded="false">唤起播放器</button>
+            <button class="add" id="music-demo">静音演示</button>
+          </footer>
+        </section>
+        <section class="page" id="focus" aria-label="番茄钟" hidden>
+          <div class="timer">
+            <svg id="dial" viewBox="0 0 166 166" aria-hidden="true">
+              <circle cx="83" cy="83" r="74"/><circle id="arc" cx="83" cy="83" r="74" pathLength="100"/>
+            </svg>
+            <div id="counter"><strong id="digits">25:00</strong><span id="phase">番茄专注</span><span id="end-time" hidden></span></div>
+            <div class="timer-settings">
+              <div id="durations">
+                <button data-time="1500" aria-pressed="true">25 分钟</button><button data-time="900">15 分钟</button>
+                <button data-time="300">5 分钟</button><button data-time="10">试跑 10 秒</button>
+              </div>
+              <div id="custom-time">
+                <label for="minutes">自定</label>
+                <input id="minutes" autocomplete="off" maxlength="5" placeholder="分:秒" aria-label="自定专注时长，可填整分钟或分秒，最长六十分钟" title="输入 25 或 25:30，最长 60 分钟" />
+                <button id="apply-time" class="add">应用</button>
+              </div>
+              <div class="actions">
+                <button id="toggle">开始专注</button>
+                <button id="reset" class="round" title="重置" aria-label="重置"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <footer><span class="hint" id="rounds">本次已完成 0 轮</span><button class="add" aria-pressed="false" id="auto-rest">自动休息</button><button class="add" id="rest">休息 5 分钟</button></footer>
+        </section>
+        <button id="toast" role="status" hidden></button>
+      </section>
+      <button id="island-alert" class="island-alert" aria-live="polite">
+        <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>专注完成，休息一下吧</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+      </button>
+    </main>
+    <script type="module" src="./island.js"></script>
+  </body>
+</html>
